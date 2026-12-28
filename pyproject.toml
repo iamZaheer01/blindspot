@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blindspot"
+version = "0.1.0"
+description = "When a brain-bleed AI says 'all clear', how small a bleed could it have missed in this scan?"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Mohammad Zaheer Shaik" }]
+dependencies = ["numpy>=2.0", "scipy>=1.13"]
+
+[project.optional-dependencies]
+dicom = ["pydicom>=3", "pylibjpeg>=2", "pylibjpeg-openjpeg>=2"]
+ai = ["torch>=2.6", "torchvision>=0.21", "openvino>=2025.0", "nibabel>=5", "python-gdcm>=3.0"]
+dev = ["matplotlib>=3.9", "pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools]
+packages = ["blindspot"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
